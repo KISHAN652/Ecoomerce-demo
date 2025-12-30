@@ -1,5 +1,7 @@
 import { useWishlist } from '../context/WishlistContext';
 import ProductCard from '../components/ProductCard';
+import { Link } from 'react-router-dom';
+import { FaArrowLeft } from 'react-icons/fa';
 
 export default function Wishlist() {
     const { wishlist } = useWishlist();
@@ -14,7 +16,22 @@ export default function Wishlist() {
     }
 
     return (
-        <div className="container" style={{ padding: '4rem 1.5rem' }}>
+        <div className="container" style={{ padding: '2rem 1.5rem' }}>
+            <Link
+                to="/shop"
+                style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.5rem',
+                    marginBottom: '1rem',
+                    color: 'var(--text-muted)',
+                    textDecoration: 'none',
+                    fontSize: '0.9rem',
+                    fontWeight: 500
+                }}
+            >
+                <FaArrowLeft /> Back to Shop
+            </Link>
             <h1 className="title" style={{ fontSize: '2.5rem', marginBottom: '3rem' }}>Your Wishlist</h1>
             <div style={{
                 display: 'grid',

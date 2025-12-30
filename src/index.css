@@ -29,7 +29,6 @@
 
 [data-theme='dark'] {
   --primary: #0f172a;
-  /* Keep brand color or darken it? Let's keep it */
   --secondary: #cbd5e1;
   --background: #0f172a;
   --surface: #1e293b;
@@ -72,7 +71,13 @@ button {
 .container {
   max-width: var(--container-width);
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 1rem;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding: 0 1.5rem;
+  }
 }
 
 /* Utilities */
@@ -84,6 +89,7 @@ button {
   border-radius: 0.5rem;
   font-weight: 500;
   transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
 .btn-primary {
@@ -102,7 +108,41 @@ button {
   letter-spacing: -0.025em;
 }
 
-/* Responsive Utilities */
+/* Responsive Grid */
+.grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.grid-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 768px) {
+  .md\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .md\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .md\:grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .lg\:grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Visibility Utilities */
 .hide-mobile {
   display: none !important;
 }
@@ -113,27 +153,27 @@ button {
   }
 }
 
-.checkout-grid {
-  display: grid;
-  gap: 2rem;
-  grid-template-columns: 1fr;
+.show-mobile {
+  display: flex !important;
 }
 
 @media (min-width: 768px) {
-  .checkout-grid {
-    grid-template-columns: 2fr 1fr;
+  .show-mobile {
+    display: none !important;
   }
 }
 
-/* Navbar Responsive */
+/* Custom Component Fixes */
 .nav-top-row {
   display: flex;
-  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
 }
 
 @media (min-width: 768px) {
   .nav-top-row {
-    gap: 3rem;
+    gap: 2rem;
   }
 }
 
@@ -141,10 +181,44 @@ button {
   display: flex;
   gap: 1rem;
   overflow-x: auto;
+  scrollbar-width: none;
+  /* Firefox */
+  -ms-overflow-style: none;
+  /* IE and Edge */
+}
+
+.nav-bottom-row::-webkit-scrollbar {
+  display: none;
+  /* Chrome, Safari and Opera */
 }
 
 @media (min-width: 768px) {
   .nav-bottom-row {
     gap: 2.5rem;
+  }
+}
+
+/* Hero Responsiveness */
+.hero-title {
+  font-size: 2.25rem;
+  line-height: 1.2;
+}
+
+@media (min-width: 768px) {
+  .hero-title {
+    font-size: 3.5rem;
+  }
+}
+
+/* Checkout Grid */
+.checkout-grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 1024px) {
+  .checkout-grid {
+    grid-template-columns: 2fr 1fr;
   }
 }

@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
 import ProductCard from '../components/ProductCard';
 import { products } from '../data/products';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
+import { FaArrowLeft } from 'react-icons/fa';
 
 export default function Shop() {
     const [searchParams, setSearchParams] = useSearchParams();
@@ -16,7 +17,7 @@ export default function Shop() {
             'Electronics': { 'ES': 'Electrónica', 'FR': 'Électronique', 'DE': 'Elektronik', 'IT': 'Elettronica', 'PT': 'Eletrônicos', 'ZH': '电子产品', 'JA': 'エレクトロニクス', 'KO': '전자제품' },
             'Fashion': { 'ES': 'Moda', 'FR': 'Mode', 'DE': 'Mode', 'IT': 'Moda', 'PT': 'Moda', 'ZH': '时尚', 'JA': 'ファッション', 'KO': '패션' },
             'Home': { 'ES': 'Hogar', 'FR': 'Maison', 'DE': 'Zuhause', 'IT': 'Casa', 'PT': 'Casa', 'ZH': '家居', 'JA': 'ホーム', 'KO': '가정' },
-            'Beauty': { 'ES': 'Belleza', 'FR': 'Beauté', 'DE': 'Schönheit', 'IT': 'Bellezza', 'PT': 'Beleza', 'ZH': '美容', 'JA': '美容', 'KO': '미용' },
+            'Beauty': { 'ES': 'Belleza', 'FR': 'Beauté', 'DE': 'Schönheit', 'IT': 'Bellezza', 'PT': 'Beleza', 'ZH': '美容', 'JA': '美容', 'KO': 'ミ용' },
             'Sports': { 'ES': 'Deportes', 'FR': 'Sports', 'DE': 'Sport', 'IT': 'Sport', 'PT': 'Esportes', 'ZH': '体育', 'JA': 'スポーツ', 'KO': '스포츠' }
         };
         return categoryMap[cat]?.[langCode] || cat;
@@ -58,6 +59,21 @@ export default function Shop() {
 
     return (
         <div className="container" style={{ padding: '2rem 1.5rem' }}>
+            <Link
+                to="/"
+                style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.5rem',
+                    marginBottom: '1.5rem',
+                    color: 'var(--text-muted)',
+                    textDecoration: 'none',
+                    fontSize: '0.9rem',
+                    fontWeight: 500
+                }}
+            >
+                <FaArrowLeft /> {t('common.footer.backToHome') || 'Back to Home'}
+            </Link>
 
             {/* Promotional Banner */}
             <div style={{

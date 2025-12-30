@@ -53,41 +53,41 @@ export default function Footer() {
 
             {/* Main Footer Links */}
             <div className="container" style={{ padding: '3rem 1.5rem', borderBottom: '1px solid #3a4553' }}>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '2rem' }}>
+                <div className="grid grid-cols-2 md:grid-cols-4" style={{ gap: '2rem' }}>
 
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                         <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '0.5rem' }}>{t('common.footer.getKnown')}</h3>
-                        <FooterLink to="/info/careers">Careers</FooterLink>
-                        <FooterLink to="/info/about-us">About LuxeStore</FooterLink>
-                        <FooterLink to="/info/sustainability">Sustainability</FooterLink>
-                        <FooterLink to="/info/press">Press Center</FooterLink>
-                        <FooterLink to="/info/investors">Investor Relations</FooterLink>
+                        <FooterLink to="/info/careers">{t('common.footer.careers')}</FooterLink>
+                        <FooterLink to="/info/about-us">{t('common.footer.about')}</FooterLink>
+                        <FooterLink to="/info/sustainability">{t('common.footer.sustainability')}</FooterLink>
+                        <FooterLink to="/info/press">{t('common.footer.press')}</FooterLink>
+                        <FooterLink to="/info/investors">{t('common.footer.investors')}</FooterLink>
                     </div>
 
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                        <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '0.5rem' }}>Make Money with Us</h3>
-                        <FooterLink to="/info/sell">Sell on LuxeStore</FooterLink>
-                        <FooterLink to="/info/sell-apps">Sell apps on LuxeStore</FooterLink>
-                        <FooterLink to="/info/supply">Supply to LuxeStore</FooterLink>
-                        <FooterLink to="/info/affiliate">Become an Affiliate</FooterLink>
-                        <FooterLink to="/info/advertise">Advertise Your Products</FooterLink>
+                        <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '0.5rem' }}>{t('common.footer.makeMoney')}</h3>
+                        <FooterLink to="/info/sell">{t('common.footer.sell')}</FooterLink>
+                        <FooterLink to="/info/sell-apps">{t('common.footer.sellApps')}</FooterLink>
+                        <FooterLink to="/info/supply">{t('common.footer.supply')}</FooterLink>
+                        <FooterLink to="/info/affiliate">{t('common.footer.affiliate')}</FooterLink>
+                        <FooterLink to="/info/advertise">{t('common.footer.advertise')}</FooterLink>
                     </div>
 
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                        <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '0.5rem' }}>LuxeStore Payment</h3>
-                        <FooterLink to="/info/business-card">LuxeStore Business Card</FooterLink>
-                        <FooterLink to="/info/points">Shop with Points</FooterLink>
-                        <FooterLink to="/info/reload">Reload Your Balance</FooterLink>
-                        <FooterLink to="/info/currency">Currency Converter</FooterLink>
+                        <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '0.5rem' }}>{t('common.footer.payment')}</h3>
+                        <FooterLink to="/info/business-card">{t('common.footer.businessCard')}</FooterLink>
+                        <FooterLink to="/info/points">{t('common.footer.points')}</FooterLink>
+                        <FooterLink to="/info/reload">{t('common.footer.reload')}</FooterLink>
+                        <FooterLink to="/info/currency">{t('common.footer.currency')}</FooterLink>
                     </div>
 
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                        <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '0.5rem' }}>Let Us Help You</h3>
-                        <FooterLink to="/account">Your Account</FooterLink>
-                        <FooterLink to="/orders">Your Orders</FooterLink>
-                        <FooterLink to="/info/shipping">Shipping Rates & Policies</FooterLink>
-                        <FooterLink to="/info/returns">Returns & Replacements</FooterLink>
-                        <FooterLink to="/help">Help Center</FooterLink>
+                        <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '0.5rem' }}>{t('common.footer.help')}</h3>
+                        <FooterLink to="/account">{t('common.footer.yourAccount')}</FooterLink>
+                        <FooterLink to="/orders">{t('common.footer.yourOrders')}</FooterLink>
+                        <FooterLink to="/info/shipping">{t('common.footer.shipping')}</FooterLink>
+                        <FooterLink to="/info/returns">{t('common.footer.returns')}</FooterLink>
+                        <FooterLink to="/help">{t('common.footer.helpCenter')}</FooterLink>
                     </div>
 
                 </div>
@@ -96,7 +96,7 @@ export default function Footer() {
             {/* Bottom Row */}
             <div style={{ padding: '2rem 1.5rem', backgroundColor: '#131921' }}>
                 <div className="container" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1.5rem' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '2rem' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '2rem', flexWrap: 'wrap', justifyContent: 'center' }}>
                         <Logo />
                         <button
                             onClick={handleLanguageChange}
@@ -128,9 +128,9 @@ export default function Footer() {
 
                     <div style={{ fontSize: '0.75rem', color: '#999', textAlign: 'center', marginTop: '1rem' }}>
                         <div style={{ marginBottom: '0.5rem', display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-                            <Link to="/info/conditions" style={{ color: '#999', textDecoration: 'none', cursor: 'pointer' }}>Conditions of Use</Link>
-                            <Link to="/info/privacy" style={{ color: '#999', textDecoration: 'none', cursor: 'pointer' }}>Privacy Notice</Link>
-                            <Link to="/info/privacy-choices" style={{ color: '#999', textDecoration: 'none', cursor: 'pointer' }}>Your Ads Privacy Choices</Link>
+                            <Link to="/info/conditions" style={{ color: '#999', textDecoration: 'none' }}>{t('common.footer.conditions')}</Link>
+                            <Link to="/info/privacy" style={{ color: '#999', textDecoration: 'none' }}>{t('common.footer.privacy')}</Link>
+                            <Link to="/info/privacy-choices" style={{ color: '#999', textDecoration: 'none' }}>{t('common.footer.ads')}</Link>
                         </div>
                         &copy; 1996-2024, LuxeStore.com, Inc. or its affiliates
                     </div>
